@@ -1,0 +1,422 @@
+/*
+ * 微信读书 · 阅读纸韵
+ * 复刻手机端多底色 × 多纹理风格（纯色 / 纸纹 / 素纸 / 云 / 月）+ 亮度调光
+ * + 深夜暖灰 + 字体/栏宽/行距 + 页内快捷切换按钮 + 局部弹窗与划线优化。
+ * 所有规则都严格限定在 body.wr_whiteTheme 下，自动避开官方黑夜模式。
+ */
+
+:root {
+  --wrp-outer: #e9e0c4;
+  --wrp-paper: #f5efd9;
+  --wrp-surface: #efe7cd;
+  --wrp-code-bg: #ebe1c4;
+  --wrp-text: #352c20;
+  --wrp-muted: #6b5e4a;
+  --wrp-border: rgba(92, 74, 48, 0.14);
+  --wrp-accent: #b5863e;
+  --wrp-cloud-a: rgba(255, 250, 232, 0.65);
+  --wrp-cloud-b: rgba(214, 193, 145, 0.30);
+  --wrp-moon-glow: rgba(255, 252, 238, 0.62);
+  --wrp-moon-edge: rgba(182, 158, 110, 0.22);
+  --wrp-hl-line: rgba(184, 120, 32, 0.72);
+  --wrp-dim-opacity: 0;
+  --wrp-font: inherit;
+  --wrp-width: 1000px;
+  --wrp-lh: 1.95;
+}
+
+/* 1. 页面外框背景 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_page_reader,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerContent,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_whiteTheme {
+  background-color: var(--wrp-outer) !important;
+}
+
+/* 2. 书页正文底色（兼容上下滚动与左右双栏阅读） */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerContent .app_content,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_horizontalReader .app_content,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_horizontalReader .readerChapterContent_container,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_horizontalReader .readerChapterContent,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .renderTargetContainer,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .renderTargetContent,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent_container,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent {
+  background-color: var(--wrp-paper) !important;
+}
+
+/* 3. 覆盖微信读书自带白色遮罩层 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .renderTargetContainer .renderTargetContent .wr_readerBackground_opacity,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .renderTargetContainer .renderTargetContent .wr_readerImage_opacity {
+  background-color: var(--wrp-paper) !important;
+}
+
+/* 4. 顶部导航栏与底部翻页区 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerTopBar,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerTopBar_inner {
+  background-color: var(--wrp-surface) !important;
+  border-bottom-color: var(--wrp-border) !important;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerTopBar_title_link,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerTopBar_title_chapter,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerHeaderButton {
+  color: var(--wrp-muted) !important;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerFooter,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerFooter_button {
+  background-color: var(--wrp-paper) !important;
+  color: var(--wrp-muted) !important;
+  border-color: var(--wrp-border) !important;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerFooter_button:hover {
+  background-color: var(--wrp-surface) !important;
+  color: var(--wrp-text) !important;
+}
+
+/* 5. 正文柔和墨色 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent p,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent span[data-wr-role="text"],
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent h1,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent h2,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent h3 {
+  color: var(--wrp-text);
+}
+
+/* 5b. 暖底下的引文块、代码块、表格柔和过渡，避免突兀纯白 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent pre,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent code,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent blockquote,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent th {
+  background-color: var(--wrp-code-bg) !important;
+  border-color: var(--wrp-border) !important;
+  color: var(--wrp-text) !important;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerChapterContent td {
+  border-color: var(--wrp-border) !important;
+  color: var(--wrp-text) !important;
+}
+
+/* 5c. 增强划线对比度（避免淡黄划线融进米黄/羊皮纸里） */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_underline.s0,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_underline.s1,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_underline.s2 {
+  border-bottom-color: var(--wrp-hl-line) !important;
+}
+
+/* 6. 右侧工具栏 / 目录 / 笔记 / 选中气泡统一色调 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerControls_item,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerControls_fontSize,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerCatalog,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerNotePanel,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .reader_float_reviews_panel,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .reader_float_panel_header_wrapper,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .reader_toolbar_container,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_selection_bar,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_dialog,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_popup,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerReviewList_item {
+  background-color: var(--wrp-surface) !important;
+  border-color: var(--wrp-border) !important;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerCatalog_list_item_title,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerNoteList_item_content,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerReviewList_item_content,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerControls_item,
+html[data-wr-paper-active="true"] body.wr_whiteTheme .wr_horizontalReader_app_content .readerChapterContent {
+  color: var(--wrp-text);
+}
+
+/* 深夜暖灰模式下微压图片亮度，防止纯白插图刺眼 */
+html[data-wr-paper-active="true"][data-wr-paper-dark="true"] body.wr_whiteTheme .readerChapterContent img {
+  filter: brightness(0.86) contrast(0.96);
+  transition: filter 0.18s ease;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-dark="true"] body.wr_whiteTheme .readerChapterContent img:hover {
+  filter: none;
+}
+
+/* 7. 书页边微弱阴影，更有纸质书立体层次 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme .readerContent .app_content {
+  box-shadow: 0 2px 24px rgba(84, 62, 32, 0.08) !important;
+}
+
+/* 8. 可选：白底线稿/公式融入纸底，悬停时临时还原原图 */
+html[data-wr-paper-active="true"][data-wr-paper-blend="true"][data-wr-paper-dark="false"] body.wr_whiteTheme .readerChapterContent img {
+  mix-blend-mode: multiply;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-blend="true"][data-wr-paper-dark="false"] body.wr_whiteTheme .readerChapterContent img:hover {
+  mix-blend-mode: normal;
+}
+
+/* 8b. 可选：字体 / 栏宽 / 行距微调 */
+html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent,
+html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent p,
+html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent span[data-wr-role="text"] {
+  font-family: var(--wrp-font) !important;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-width="true"] body.wr_whiteTheme .readerContent .app_content {
+  max-width: var(--wrp-width) !important;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-lh="true"] body.wr_whiteTheme .readerChapterContent p {
+  line-height: var(--wrp-lh) !important;
+}
+
+/* 9. 纹理层（::after，纯 CSS + 内联 SVG，不挡点击和划线） */
+html[data-wr-paper-active="true"] body.wr_whiteTheme::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147482990;
+  pointer-events: none;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-texture="none"] body.wr_whiteTheme::after {
+  background: none;
+  opacity: 0;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-texture="paper"] body.wr_whiteTheme::after {
+  opacity: 0.056;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-dark="true"][data-wr-paper-texture="paper"] body.wr_whiteTheme::after {
+  opacity: 0.035;
+  mix-blend-mode: screen;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-texture="woven"] body.wr_whiteTheme::after {
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 72, 46, 0.22) 0px,
+      rgba(90, 72, 46, 0.22) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 72, 46, 0.13) 0px,
+      rgba(90, 72, 46, 0.13) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23w)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-dark="true"][data-wr-paper-texture="woven"] body.wr_whiteTheme::after {
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-texture="cloud"] body.wr_whiteTheme::after {
+  opacity: 0.92;
+  background-image:
+    radial-gradient(ellipse 68% 50% at 18% 12%, var(--wrp-cloud-a) 0%, transparent 72%),
+    radial-gradient(ellipse 58% 48% at 86% 24%, var(--wrp-cloud-b) 0%, transparent 70%),
+    radial-gradient(ellipse 72% 52% at 62% 88%, var(--wrp-cloud-a) 0%, transparent 74%),
+    radial-gradient(ellipse 52% 44% at 14% 78%, var(--wrp-cloud-b) 0%, transparent 68%);
+}
+
+html[data-wr-paper-active="true"][data-wr-paper-texture="moon"] body.wr_whiteTheme::after {
+  opacity: 0.96;
+  background-image:
+    radial-gradient(circle at 78% 18%, var(--wrp-moon-glow) 0%, transparent 38%),
+    radial-gradient(ellipse 88% 82% at 50% 48%, transparent 54%, var(--wrp-moon-edge) 100%);
+}
+
+/* 10. 亮度柔光遮罩 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147482995;
+  pointer-events: none;
+  background: #141008;
+  opacity: var(--wrp-dim-opacity);
+  transition: opacity 0.12s ease;
+}
+
+/* 11. 温和的滚动条 */
+html[data-wr-paper-active="true"] body.wr_whiteTheme ::-webkit-scrollbar-thumb {
+  background-color: rgba(110, 90, 58, 0.28);
+  border-radius: 6px;
+}
+
+html[data-wr-paper-active="true"] body.wr_whiteTheme ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(110, 90, 58, 0.45);
+}
+
+/* 12. 快捷键提示气泡 */
+#wr-paper-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  transform: translate(-50%, 8px);
+  z-index: 2147483647;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(58, 48, 35, 0.9);
+  color: #f6efe0;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+#wr-paper-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 13. 全屏/沉浸阅读时的页内悬浮快捷切换器 */
+#wrp-fab-root {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 2147483600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#wrp-fab-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #b5863e;
+  background: #f5efd9;
+  color: #352c20;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.32;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+#wrp-fab-root:hover #wrp-fab-btn,
+#wrp-fab-root.is-open #wrp-fab-btn {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+#wrp-fab-panel {
+  position: absolute;
+  right: 0;
+  bottom: 46px;
+  width: 244px;
+  padding: 11px;
+  border-radius: 12px;
+  background: #faf5ea;
+  border: 1px solid rgba(92, 74, 48, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#wrp-fab-root.is-open #wrp-fab-panel {
+  display: flex;
+}
+
+.wrp-fp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wrp-fp-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #352c20;
+}
+
+.wrp-fp-toggle {
+  border: 1px solid rgba(92, 74, 48, 0.22);
+  background: #fffdf7;
+  color: #5c4b34;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.wrp-fp-colors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.wrp-fp-swatch {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(84, 65, 38, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.wrp-fp-swatch.is-active {
+  border-color: #b5863e;
+  box-shadow: 0 0 0 2px rgba(181, 134, 62, 0.3);
+}
+
+.wrp-fp-textures {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.wrp-fp-tex {
+  border: 1px solid rgba(92, 74, 48, 0.16);
+  background: #fffdf7;
+  color: #4a3d2d;
+  border-radius: 6px;
+  padding: 4px 0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.wrp-fp-tex.is-active {
+  border-color: #b5863e;
+  background: rgba(181, 134, 62, 0.18);
+  font-weight: 600;
+}
+
+.wrp-fp-bright {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #6b5e4a;
+}
+
+.wrp-fp-range {
+  flex: 1;
+  accent-color: #b5863e;
+  cursor: pointer;
+}
+
+.wrp-fp-bval {
+  min-width: 34px;
+  text-align: right;
+  font-family: ui-monospace, Consolas, monospace;
+}

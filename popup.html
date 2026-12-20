@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微信读书 · 阅读纸韵</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <div>
+          <h1>微信读书 · 阅读纸韵</h1>
+          <p class="subtitle">手机端多色多纹 · 全屏可调 · 避开官方黑夜</p>
+        </div>
+        <label class="switch" title="开启或关闭护眼背景">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <!-- 实时预览小样 -->
+      <section class="preview-card" id="previewCard" aria-label="背景实时预览">
+        <div class="preview-overlay" id="previewTexture"></div>
+        <div class="preview-dim" id="previewDim"></div>
+        <div class="preview-text">
+          <span class="preview-badge" id="previewBadge">米黄 · 纸纹</span>
+          <p id="previewSentence">读书如晤良友，一卷在手，心境自安。</p>
+        </div>
+      </section>
+
+      <!-- 一键场景 -->
+      <section class="scene-bar" id="sceneBar"></section>
+
+      <!-- 底色选择 -->
+      <section class="section">
+        <div class="section-label">
+          <span>底色</span>
+          <span class="section-hint" id="scheduleHint"></span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <label class="custom-row" id="customRow">
+          <span class="custom-left">
+            <input type="color" id="customColor" value="#f5efd9" />
+            <span>自定义底色</span>
+          </span>
+          <span class="custom-hex" id="customHex">#F5EFD9</span>
+        </label>
+      </section>
+
+      <!-- 纹理风格 -->
+      <section class="section">
+        <div class="section-label">纹理风格</div>
+        <div class="texture-grid" id="textureGrid"></div>
+      </section>
+
+      <!-- 亮度与排版 -->
+      <section class="section options">
+        <div class="brightness-block">
+          <div class="brightness-head">
+            <span><strong>画面亮度</strong><small>晚间读纸书可微调柔和</small></span>
+            <span class="brightness-val" id="brightnessVal">100%</span>
+          </div>
+          <input type="range" id="brightnessRange" min="65" max="100" step="1" value="100" />
+        </div>
+
+        <div class="seg-row">
+          <span class="seg-label">字体</span>
+          <div class="seg-group" id="fontGroup"></div>
+        </div>
+        <div class="seg-row">
+          <span class="seg-label">栏宽</span>
+          <div class="seg-group" id="widthGroup"></div>
+        </div>
+        <div class="seg-row">
+          <span class="seg-label">行距</span>
+          <div class="seg-group" id="lhGroup"></div>
+        </div>
+      </section>
+
+      <!-- 开关设置 -->
+      <section class="section options">
+        <label class="option-row">
+          <span>
+            <strong>昼夜自动切换</strong>
+            <small>07:00 米黄 · 20:00 后自动切夜暖</small>
+          </span>
+          <input type="checkbox" id="scheduleToggle" class="check" />
+        </label>
+
+        <label class="option-row">
+          <span>
+            <strong>页内悬浮快捷按钮</strong>
+            <small>全屏看书也能直接点右下角「纸」切换</small>
+          </span>
+          <input type="checkbox" id="fabToggle" class="check" />
+        </label>
+
+        <label class="option-row">
+          <span>
+            <strong>插图融入纸底</strong>
+            <small>白底线稿去白底，悬停临时还原原图</small>
+          </span>
+          <input type="checkbox" id="blendToggle" class="check" />
+        </label>
+
+        <label class="option-row">
+          <span>
+            <strong>仅阅读页生效</strong>
+            <small>关闭后书架首页也会同步变色</small>
+          </span>
+          <input type="checkbox" id="readerOnlyToggle" class="check" />
+        </label>
+      </section>
+
+      <footer class="footer">
+        <span><kbd>Alt</kbd>+<kbd>Y</kbd> 开关 · <kbd>Alt</kbd>+<kbd>[</kbd><kbd>]</kbd> 换色</span>
+        <button type="button" class="reset-btn" id="resetBtn">恢复默认</button>
+      </footer>
+    </main>
+
+    <script src="presets.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

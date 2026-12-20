@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "微信读书 · 纸黄护眼背景",
+  "version": "1.0.0",
+  "description": "给微信读书网页版加上手机端同款书黄、羊皮纸等护眼背景与轻微纸纹，自动避开官方黑夜模式。",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "微信读书 · 纸黄护眼背景",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://weread.qq.com/*"],
+      "css": ["theme.css"],
+      "js": ["presets.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
