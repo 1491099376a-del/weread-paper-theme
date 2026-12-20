@@ -156,18 +156,20 @@ html[data-wr-paper-active="true"][data-wr-paper-blend="true"][data-wr-paper-dark
   mix-blend-mode: normal;
 }
 
-/* 8b. 可选：字体 / 栏宽 / 行距微调 */
+/* 8b. 可选：字体 / 栏宽 / 行距微调
+ * 注意：栏宽与行距仅在上下滚动模式生效，避免影响双栏翻页模式的分页高度计算而裁切末行文字。
+ */
 html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent,
 html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent p,
 html[data-wr-paper-active="true"][data-wr-paper-font="true"] body.wr_whiteTheme .readerChapterContent span[data-wr-role="text"] {
   font-family: var(--wrp-font) !important;
 }
 
-html[data-wr-paper-active="true"][data-wr-paper-width="true"] body.wr_whiteTheme .readerContent .app_content {
+html[data-wr-paper-active="true"][data-wr-paper-width="true"] body.wr_whiteTheme:not(.wr_horizontalReader) .readerContent .app_content {
   max-width: var(--wrp-width) !important;
 }
 
-html[data-wr-paper-active="true"][data-wr-paper-lh="true"] body.wr_whiteTheme .readerChapterContent p {
+html[data-wr-paper-active="true"][data-wr-paper-lh="true"] body.wr_whiteTheme:not(.wr_horizontalReader) .readerChapterContent p {
   line-height: var(--wrp-lh) !important;
 }
 
@@ -287,39 +289,42 @@ html[data-wr-paper-active="true"] body.wr_whiteTheme ::-webkit-scrollbar-thumb:h
   transform: translate(-50%, 0);
 }
 
-/* 13. 全屏/沉浸阅读时的页内悬浮快捷切换器 */
+/* 13. 全屏/沉浸阅读时的右侧边缘书签式快捷切换器（贴边不挡正文和“下一页”） */
 #wrp-fab-root {
   position: fixed;
-  right: 20px;
-  bottom: 22px;
+  right: 0;
+  bottom: 108px;
   z-index: 2147483600;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 #wrp-fab-btn {
-  width: 36px;
+  width: 30px;
   height: 36px;
-  border-radius: 50%;
+  padding: 0 4px 0 6px;
+  border-radius: 999px 0 0 999px;
   border: 1.5px solid #b5863e;
+  border-right: none;
   background: #f5efd9;
   color: #352c20;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  opacity: 0.32;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  transition: opacity 0.18s ease, transform 0.15s ease;
+  opacity: 0.4;
+  box-shadow: -2px 3px 12px rgba(0, 0, 0, 0.12);
+  transition: opacity 0.18s ease, width 0.16s ease, padding 0.16s ease;
 }
 
 #wrp-fab-root:hover #wrp-fab-btn,
 #wrp-fab-root.is-open #wrp-fab-btn {
   opacity: 1;
-  transform: scale(1.05);
+  width: 38px;
+  padding: 0 6px 0 8px;
 }
 
 #wrp-fab-panel {
   position: absolute;
-  right: 0;
+  right: 12px;
   bottom: 46px;
   width: 244px;
   padding: 11px;
